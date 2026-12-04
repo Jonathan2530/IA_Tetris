@@ -2,7 +2,7 @@
 
 CONFIG = {
     "width": 10,
-    "height": 20,
+    "height": 10,
     "gravity_enabled": True,
     "gravity_period": 2,  # Une descente automatique toutes les N actions
     "allowed_actions": [
@@ -10,7 +10,6 @@ CONFIG = {
         "right",
         "rotate_cw",
         "hard_drop",
-        "no_op",
     ],
     "piece_bag": True,   # Chaque pièce apparaît une fois par sac mélangé
     "seed": None,
