@@ -6,7 +6,7 @@ import numpy as np
 
 from moteur.config import CONFIG
 from moteur.game import TetrisGame
-from moteur.rewards import zero_reward
+from moteur.rewards import tetris_reward
 
 class TetrisGymEnv(gym.Env):
     """Interface Gymnasium TetrisGame.
@@ -17,7 +17,7 @@ class TetrisGymEnv(gym.Env):
     """
     metadata = {"render_modes": []}
 
-    def __init__(self, config=None, reward_function=zero_reward):
+    def __init__(self, config=None, reward_function=tetris_reward):
         super().__init__()
         self.game = TetrisGame(config or CONFIG)
         self.action_names = list(self.game.config["allowed_actions"])
