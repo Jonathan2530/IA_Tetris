@@ -60,7 +60,7 @@ def main():
             print(f"Ep {episode},  moyenne lignes(last 50)={np.mean(lignes_hist[-50:]):.2f},  "
                   f"moyenne pièces(last 50)={np.mean(pieces_hist[-50:]):5.1f}, epsilon ={agent.epsilon:.3f}")
             epsilon = agent.epsilon
-            avg_lines = float(np.mean(lignes_hist[-25:]))
+            avg_lines = float(np.mean(lignes_hist[-50:]))
             if avg_lines > best_ligne:
                 best_ligne = avg_lines
                 torch.save({"model": agent.model.state_dict(), "epsilon": agent.epsilon,
