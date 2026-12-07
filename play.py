@@ -9,7 +9,7 @@ from moteur.gym_env import TetrisGymEnv
 def play_view(sauv_file):
     env = TetrisGymEnv()
     agent = Agent(env.observation_space.shape, epsilon=0.0)
-    agent.model.load_state_dict(torch.load(sauv_file , map_location=agent.device)["model"])
+    agent.model.load_state_dict(torch.load(sauv_file , map_location=agent.device, weights_only=False)["model"])
 
     def policy(observation):
         # run_graphical donne un dictionnaire, on convertie en tableau (2, hauteur, largeur) pour notre reseau
@@ -17,4 +17,4 @@ def play_view(sauv_file):
 
     run_graphical(env.game, mode="policy", policy=policy, policy_name="DQN")
 
-play_view("models/best.pt")
+play_view("sauv/best.pt")
