@@ -36,6 +36,7 @@ def main():
     os.makedirs(os.path.dirname("sauv/best.pt"), exist_ok=True)
 
     best_ligne = -1
+    best_pieces = -1
     debut = 0  # numéro de l'épisode de départ (0 si pas de reprise)
     # reprendre l'entraînement à partir du modèle sauvegardé
     if resume and os.path.exists("sauv/last.pt"):
@@ -61,8 +62,10 @@ def main():
                   f"moyenne pièces(last 50)={np.mean(pieces_hist[-50:]):5.1f}, epsilon ={agent.epsilon:.3f}")
             epsilon = agent.epsilon
             avg_lines = float(np.mean(lignes_hist[-50:]))
-            if avg_lines > best_ligne:
+            avg_pieces = float(np.mean(pieces_hist[-50:]))
+            if (avg_lines,avg_pieces) > (best_ligne,best_pieces):
                 best_ligne = avg_lines
+                best_pieces = avg_pieces
                 torch.save({"model": agent.model.state_dict(), "epsilon": agent.epsilon,
                             "episode": episode, "best_ligne": best_ligne}, "sauv/best.pt")
                 print(f"Nouveau meilleur modèle (sauv/best.pt)")
