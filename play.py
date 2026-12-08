@@ -8,7 +8,7 @@ from moteur.gym_env import TetrisGymEnv
 
 def play_view(sauv_file):
     env = TetrisGymEnv()
-    agent = Agent(env.observation_space.shape, epsilon=0.0)
+    agent = Agent(env.observation_space.shape,env.action_names, epsilon=0.0)
     agent.model.load_state_dict(torch.load(sauv_file , map_location=agent.device, weights_only=False)["model"])
 
     def policy(observation):
@@ -17,4 +17,4 @@ def play_view(sauv_file):
 
     run_graphical(env.game, mode="policy", policy=policy, policy_name="DQN")
 
-play_view("sauv/best.pt")
+play_view("v_1.2/best.pt")

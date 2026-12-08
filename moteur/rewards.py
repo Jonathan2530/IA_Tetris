@@ -81,10 +81,10 @@ def tetris_reward(previous_observation, action,observation,info):
     reward -= max(0,new_holes -old_holes)*5
 
     #Point négatif hauteur
-    reward -= max(0,new_height-old_height)*2
+    reward -= max(0,new_height-old_height)*1
 
     #Point négatif si colonnes trop irrégulières
-    reward -= max(0, new_bumpiness - old_bumpiness)*2
+    reward -= max(0,new_bumpiness - old_bumpiness)*2
 
     #Point négatif si perdu
     if observation.get("game_over",False):

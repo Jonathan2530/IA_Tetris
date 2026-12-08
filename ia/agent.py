@@ -9,7 +9,10 @@ from moteur.config import CONFIG
 
 class Agent:
 
-    def __init__(self,input_shape,epsilon=1.0,epsilon_min=0.05,epsilon_decay=0.995,gamma=0.99,learning_rate=0.001,batch_size=64):
+    def __init__(self,input_shape,action_names,epsilon=1.0,epsilon_min=0.05,epsilon_decay=0.995,gamma=0.99,learning_rate=0.001,batch_size=64):
+        self.actions = action_names
+        self.n_actions = len(self.actions)
+
 
         self.device = torch.device(
             "cuda" if torch.cuda.is_available() else "cpu"
