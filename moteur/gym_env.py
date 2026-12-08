@@ -25,15 +25,15 @@ class TetrisGymEnv(gym.Env):
         self.observation_space = spaces.Box(
             low=0,
             high=1,
-            shape=(2, self.game.config["height"], self.game.config["width"]),
-            dtype=np.int8,
+            shape=(3, self.game.config["height"], self.game.config["width"]),
+            dtype=np.float32,
         )
         self.reward_function = reward_function
 
     def _observation_array(self):
         height = self.game.config["height"]
         width = self.game.config["width"]
-        observation = np.zeros((2, height, width), dtype=np.int8)
+        observation = np.zeros((3, height, width), dtype=np.float32)
         for y, row in enumerate(self.game.board):
             for x, value in enumerate(row):
                 observation[0, y, x] = value != 0
@@ -44,6 +44,11 @@ class TetrisGymEnv(gym.Env):
                 x, y = piece["x"] + dx, piece["y"] + dy
                 if 0 <= x < width and 0 <= y < height:
                     observation[1, y, x] = 1
+
+        gravity = (self.game.gravity_counter/self.game.config["gravity_period"])
+
+        observation[2, :, :] = gravity
+
         return observation
 
     def reset(self, *, seed=None, options=None):

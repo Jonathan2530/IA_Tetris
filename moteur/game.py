@@ -23,7 +23,7 @@ class TetrisGame:
         if self.config["gravity_period"] < 1:
             raise ValueError("gravity_period doit être supérieur ou égal à 1.")
 
-        valid_actions = {"left", "right", "rotate_cw", "rotate_ccw", "down", "hard_drop", "no_op"}
+        valid_actions = {"left", "right", "rotate_cw", "rotate_ccw", "down", "hard_drop"}
         unknown = set(self.config["allowed_actions"]) - valid_actions
         if unknown:
             raise ValueError(f"Actions inconnues : {sorted(unknown)}")
@@ -181,6 +181,7 @@ class TetrisGame:
             info["lines_cleared"] = self._lock_piece()
             info["piece_locked"] = True
             locked_this_step = True
+        
 
         self.steps += 1
 

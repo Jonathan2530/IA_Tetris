@@ -4,7 +4,7 @@ CONFIG = {
     "width": 10,
     "height": 10,
     "gravity_enabled": True,
-    "gravity_period": 2,  # Une descente automatique toutes les N actions
+    "gravity_period": 3,  # Une descente automatique toutes les N actions
     "allowed_actions": [
         "left",
         "right",
