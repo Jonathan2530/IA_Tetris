@@ -14,6 +14,29 @@ def afterstate_reward(observation, info):
 
     return reward
 
+#Car empile trop
+def board_bumpiness(board):
+    height = len(board)
+    width = len(board[0])
+
+    heights = []
+
+    for x in range(width):
+        column  =[board[y][x] for y in range(height)]
+        filled = [y for y in range(height) if column[y]!=0]
+
+        if filled:
+            heights.append(height - min(filled))
+        else:
+            heights.append(0)
+
+    bumpiness = 0
+
+    for x in range(width - 1):
+        bumpiness += abs(heights[x] - heights[x+1])
+
+    return bumpiness
+
 def board_metrics(board):
 
     #Calcul le nombre de trous et la hauteur des colonnes
@@ -52,11 +75,16 @@ def tetris_reward(previous_observation, action,observation,info):
 
     new_height, new_holes = board_metrics(observation["board"])
 
+    old_bumpiness = board_bumpiness(previous_observation["board"])
+    new_bumpiness = board_bumpiness(observation["board"])
     #Point négatif pour les trous
-    reward -= max(0,new_holes -old_holes)*3
+    reward -= max(0,new_holes -old_holes)*5
 
     #Point négatif hauteur
-    reward -= max(0,new_height-old_height)*5
+    reward -= max(0,new_height-old_height)*2
+
+    #Point négatif si colonnes trop irrégulières
+    reward -= max(0, new_bumpiness - old_bumpiness)*2
 
     #Point négatif si perdu
     if observation.get("game_over",False):
